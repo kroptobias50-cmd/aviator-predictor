@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aviator Fun Predictor</title>
+
+<style>
+body {
+  background: #0d0d0d;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+  padding: 20px;
+}
+
+h1 {
+  color: red;
+}
+
+button {
+  padding: 15px 30px;
+  font-size: 18px;
+  border: none;
+  border-radius: 8px;
+  background: red;
+  color: white;
+  margin-top: 20px;
+}
+
+#prediction {
+  font-size: 40px;
+  margin-top: 30px;
+  color: lime;
+}
+
+#confidence {
+  font-size: 18px;
+  margin-top: 10px;
+  color: orange;
+}
+
+.history {
+  margin-top: 30px;
+  font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Aviator Predictor 🔥</h1>
+<p>Betpawa users only</p>
+
+<button onclick="predict()">Predict Next Round</button>
+
+<div id="prediction">--</div>
+<div id="confidence"></div>
+
+<div class="history">
+  <h3>Previous Predictions</h3>
+  <div id="history"></div>
+</div>
+
+<script>
+let historyList = [];
+
+function predict() {
+  let multiplier = (Math.random() * 4 + 1).toFixed(2);
+  let confidence = (Math.random() * 50 + 50).toFixed(0);
+
+  document.getElementById("prediction").innerHTML = multiplier + "x";
+  document.getElementById("confidence").innerHTML = 
+      "Confidence: " + confidence + "%";
+
+  historyList.unshift(multiplier + "x");
+  document.getElementById("history").innerHTML = historyList.slice(0,5).join("<br>");
+}
+</script>
+
+</body>
+</html>
